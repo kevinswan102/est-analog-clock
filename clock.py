@@ -1,4 +1,5 @@
 import tkinter as tk
+import math
 from datetime import datetime, timezone, timedelta
 
 class ESTClock:
@@ -43,7 +44,6 @@ class ESTClock:
         # Draw hour markers
         for i in range(12):
             angle = i * 30 - 90  # 0 degrees at 12 o'clock
-            import math
             rad = math.radians(angle)
 
             # Cardinal markers (12, 3, 6, 9) are longer and thicker
@@ -63,8 +63,6 @@ class ESTClock:
 
     def draw_hands(self, hours, minutes, seconds):
         """Draw the clock hands at given positions."""
-        import math
-
         # Second hand (red, thin, long)
         sec_angle = math.radians(seconds * 6 - 90)
         sec_x = self.cx + 110 * math.cos(sec_angle)
